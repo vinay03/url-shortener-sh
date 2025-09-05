@@ -55,6 +55,12 @@ Features secure authentication, request validation, rate limiting, and API docum
 
 ---
 
+## Deploy
+Run following command
+```bash
+docker compose up -d
+```
+
 ## 📚 API Documentation
 
 Once the server is running, open Swagger docs at:  
