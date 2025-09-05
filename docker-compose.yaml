@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: my-node-app
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/mydb
+      - JWT_SECRET=f72a1f02374f6097b84813d996f93c63
+      - PORT=3000
+      - JWT_LIFETIME=1d
+    depends_on:
+      - mongodb
+
+  mongodb:
+    image: mongo:8
+    container_name: my-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - /tmp/data:/data/db
